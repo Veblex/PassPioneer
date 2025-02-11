@@ -1,12 +1,12 @@
-import { AppWindow, SquareArrowOutUpRight, Star } from "lucide-react";
+import { AppWindow } from "lucide-react";
 import Link from "next/link";
 
-import { LatestPost } from "~/app/_components/post";
+// import { LatestPost } from "~/app/_components/post";
 import { auth } from "~/server/auth";
 import { api, HydrateClient } from "~/trpc/server";
 
 export default async function Home() {
-    const hello = await api.post.hello({ text: "from tRPC" });
+    // const hello = await api.post.hello({ text: "from tRPC" });
     const session = await auth();
 
     if (session?.user) {

@@ -1,5 +1,4 @@
 import { auth } from "~/server/auth";
-import { api, HydrateClient } from "~/trpc/server";
 
 import {
     DropdownMenu,
@@ -7,29 +6,18 @@ import {
     DropdownMenuGroup,
     DropdownMenuItem,
     DropdownMenuLabel,
-    DropdownMenuPortal,
     DropdownMenuSeparator,
-    DropdownMenuSub,
-    DropdownMenuSubContent,
-    DropdownMenuSubTrigger,
     DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 import { Button } from "~/components/ui/button";
-
 import Link from "next/link";
-// import { useTheme } from "next-themes";
-// import { cn } from "~/lib/utils";
 
 import {
     LifeBuoy,
     LogIn,
     LogOut,
     Menu,
-    Monitor,
-    Moon,
-    Palette,
     Settings,
-    Sun,
     User,
 } from "lucide-react"
 
