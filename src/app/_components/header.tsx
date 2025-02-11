@@ -43,11 +43,14 @@ export async function Header() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-56">
                         {session && (
-                            <DropdownMenuLabel>
-                                <p className="capitalize text-muted-foreground text-xs">Welcome, <br /><span className="font-semibold text-lg text-foreground">{session.user.name}</span></p>
-                            </DropdownMenuLabel>
+                            <>
+                                <DropdownMenuLabel>
+                                    <p className="capitalize text-muted-foreground text-xs">Welcome, <br /><span className="font-semibold text-lg text-foreground">{session.user.name}</span></p>
+                                </DropdownMenuLabel>
+                                <DropdownMenuSeparator />
+                            </>
                         )}
-                        <DropdownMenuSeparator />
+
                         <DropdownMenuGroup>
                             {session && (
                                 <>
@@ -68,7 +71,9 @@ export async function Header() {
                             </DropdownMenuItem>
                             <ThemeDropdown />
                         </DropdownMenuGroup>
+
                         <DropdownMenuSeparator />
+
                         <DropdownMenuItem asChild>
                             <Link href={session ? "/api/auth/signout" : "/api/auth/signin"}>
                                 {session ? (
