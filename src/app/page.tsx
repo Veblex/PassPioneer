@@ -2,6 +2,7 @@ import { AppWindow } from "lucide-react";
 import Link from "next/link";
 
 // import { LatestPost } from "~/app/_components/post";
+import { Gradient } from "~/app/_components/span";
 import { auth } from "~/server/auth";
 import { api, HydrateClient } from "~/trpc/server";
 
@@ -18,23 +19,23 @@ export default async function Home() {
             <article className="px-2 mx-auto container">
                 <div className="flex flex-col gap-16 py-24">
                     <h1 className="text-4xl font-extrabold font-inter sm:text-6xl">
-                        <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">PassPioneer</span><br />
-                        Open Source <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">2FA</span><br />
+                        <Gradient>PassPioneer</Gradient><br />
+                        Open Source <Gradient>2FA</Gradient><br />
                         Authenticator
                     </h1>
 
                     <div className="flex flex-col gap-6">
                         <div className="flex flex-row gap-12">
                             <div className="flex flex-col gap-1 p-4">
-                                <p className="text-3xl font-semibold font-inter text-accent">5.0</p>
+                                <p className="text-3xl font-semibold font-inter text-accent"><Gradient>5.0</Gradient></p>
                                 <p className="text-sm">Rating</p>
                             </div>
                             <div className="flex flex-col gap-1 p-4">
-                                <p className="text-3xl font-semibold font-inter text-accent">1+</p>
+                                <p className="text-3xl font-semibold font-inter text-accent"><Gradient>1+</Gradient></p>
                                 <p className="text-sm">Downloads</p>
                             </div>
                             <div className="flex flex-col gap-1 p-4">
-                                <p className="text-3xl font-semibold font-inter text-accent">1+</p>
+                                <p className="text-3xl font-semibold font-inter text-accent"><Gradient>1+</Gradient></p>
                                 <p className="text-sm">Users</p>
                             </div>
                         </div>
@@ -65,7 +66,7 @@ export default async function Home() {
                             </Link>
                             <Link
                                 className="flex flex-row gap-4 items-center justify-between p-4 sm:col-span-2 rounded-xl transition bg-white/10 hover:bg-white/20"
-                                href=""
+                                href="/app"
                             >
                                 <div>
                                     <h2 className="text-lg font-semibold">Browser</h2>
