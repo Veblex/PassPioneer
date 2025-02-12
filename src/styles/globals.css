@@ -28,8 +28,7 @@
         --chart-3: 197 37% 24%;
         --chart-4: 43 74% 66%;
         --chart-5: 27 87% 67%;
-        --radius: 0.5rem
-    ;
+        --radius: 0.5rem;
         --sidebar-background: 0 0% 98%;
         --sidebar-foreground: 240 5.3% 26.1%;
         --sidebar-primary: 240 5.9% 10%;
@@ -37,22 +36,23 @@
         --sidebar-accent: 240 4.8% 95.9%;
         --sidebar-accent-foreground: 240 5.9% 10%;
         --sidebar-border: 220 13% 91%;
-        --sidebar-ring: 217.2 91.2% 59.8%}
+        --sidebar-ring: 217.2 91.2% 59.8%
+    }
 
     .dark {
         --background: 230 21% 5%;
         --foreground: 233 27% 94%;
-        --card: 230 21% 5%;
+        --card: 228 23% 9%;
         --card-foreground: 233 27% 94%;
         --popover: 230 21% 5%;
         --popover-foreground: 233 27% 94%;
         --primary: 230 58% 71%;
         --primary-foreground: 0 0% 9%;
-        --secondary: 0 0% 14.9%;
+        --secondary: 215 83% 35%;
         --secondary-foreground: 233 27% 94%;
         --muted: 0 0% 14.9%;
         --muted-foreground: 0 0% 63.9%;
-        --accent: 215 91% 43%;
+        --accent: 280 100% 59%;
         --accent-foreground: 233 27% 94%;
         --destructive: 0 62.8% 30.6%;
         --destructive-foreground: 233 27% 94%;
@@ -63,8 +63,7 @@
         --chart-2: 160 60% 45%;
         --chart-3: 30 80% 55%;
         --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%
-    ;
+        --chart-5: 340 75% 55%;
         --sidebar-background: 240 5.9% 10%;
         --sidebar-foreground: 240 4.8% 95.9%;
         --sidebar-primary: 224.3 76.3% 48%;
@@ -72,7 +71,8 @@
         --sidebar-accent: 240 3.7% 15.9%;
         --sidebar-accent-foreground: 240 4.8% 95.9%;
         --sidebar-border: 240 3.7% 15.9%;
-        --sidebar-ring: 217.2 91.2% 59.8%}
+        --sidebar-ring: 217.2 91.2% 59.8%
+    }
 }
 
 @layer base {

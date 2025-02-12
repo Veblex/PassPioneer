@@ -34,63 +34,76 @@ export async function Header() {
                         <Link href="/">PassPioneer</Link>
                     </p>
                 </div>
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <Button variant={null} size={'icon'} className="[&_svg]:size-auto hover:bg-transparent rounded-full">
-                            <Menu size={30} />
-                            <span className="sr-only">Open menu</span>
-                        </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-56">
-                        {session && (
-                            <>
-                                <DropdownMenuLabel>
-                                    <p className="capitalize text-muted-foreground text-xs">Welcome, <br /><span className="font-semibold text-lg text-foreground">{session.user.name}</span></p>
-                                </DropdownMenuLabel>
-                                <DropdownMenuSeparator />
-                            </>
-                        )}
+                <div className="flex gap-4 items-center">
+                    <nav>
+                        <ul className="flex gap-6 text-base">
+                            <li>
+                                <Link href="/app">App</Link>
+                            </li>
+                            <li>
+                                <Link href="https://github.com/kimlukasmyrvold/PassPioneer" target="_blank">GitHub</Link>
+                            </li>
+                        </ul>
+                    </nav>
 
-                        <DropdownMenuGroup>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant={null} size={'icon'} className="[&_svg]:size-auto hover:bg-transparent rounded-full">
+                                <Menu size={30} />
+                                <span className="sr-only">Open menu</span>
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" className="w-56">
                             {session && (
                                 <>
-                                    <DropdownMenuItem>
-                                        <User />
-                                        <span>Profile</span>
-                                    </DropdownMenuItem>
-                                    <DropdownMenuItem>
-                                        <Settings />
-                                        <span>Settings</span>
-                                    </DropdownMenuItem>
+                                    <DropdownMenuLabel>
+                                        <p className="capitalize text-muted-foreground text-xs">Welcome, <br /><span className="font-semibold text-lg text-foreground">{session.user.name}</span></p>
+                                    </DropdownMenuLabel>
                                     <DropdownMenuSeparator />
                                 </>
                             )}
-                            <DropdownMenuItem>
-                                <LifeBuoy />
-                                <span>Support</span>
-                            </DropdownMenuItem>
-                            <ThemeDropdown />
-                        </DropdownMenuGroup>
 
-                        <DropdownMenuSeparator />
-
-                        <DropdownMenuItem asChild>
-                            <Link href={session ? "/api/auth/signout" : "/api/auth/signin"}>
-                                {session ? (
+                            <DropdownMenuGroup>
+                                {session && (
                                     <>
-                                        <LogOut />
-                                        <span>Sign out</span>
-                                    </>
-                                ) : (
-                                    <>
-                                        <LogIn />
-                                        <span>Sign in</span>
+                                        <DropdownMenuItem>
+                                            <User />
+                                            <span>Profile</span>
+                                        </DropdownMenuItem>
+                                        <DropdownMenuItem>
+                                            <Settings />
+                                            <span>Settings</span>
+                                        </DropdownMenuItem>
+                                        <DropdownMenuSeparator />
                                     </>
                                 )}
-                            </Link>
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
+                                <DropdownMenuItem>
+                                    <LifeBuoy />
+                                    <span>Support</span>
+                                </DropdownMenuItem>
+                                <ThemeDropdown />
+                            </DropdownMenuGroup>
+
+                            <DropdownMenuSeparator />
+
+                            <DropdownMenuItem asChild>
+                                <Link href={session ? "/api/auth/signout" : "/api/auth/signin"}>
+                                    {session ? (
+                                        <>
+                                            <LogOut />
+                                            <span>Sign out</span>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <LogIn />
+                                            <span>Sign in</span>
+                                        </>
+                                    )}
+                                </Link>
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </div>
             </div>
         </header>
     );
