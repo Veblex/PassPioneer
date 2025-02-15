@@ -19,8 +19,7 @@ export function Reader() {
 
     return (
         <>
-            <QrReader onResult={onRes}
-                constraints={{ facingMode: "environment" }} />
+            <QrReader onResult={onRes} constraints={{ facingMode: "environment" }} containerStyle={{ width: "40%", height: "40%" }} />
         </>
     )
 }
