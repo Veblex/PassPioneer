@@ -1,25 +1,36 @@
 'use client'
 
-
 import { useState } from "react";
-import { QrReader } from "react-qr-reader";
+import QrScanner from "./qrScanner";
 
 export function Reader() {
-    const [data, setData] = useState("No result");
+    const [scannedData, setScannedData] = useState(null);
 
-    function onRes(result: any, error: any) {
-        if (!!result) {
-            setData(result?.text);
+    const handleScan = (data: any) => {
+        if (data) {
+            setScannedData(data);
         }
+    };
 
-        if (!!error) {
-            console.info(error);
-        }
-    }
+    const handleError = (err: any) => {
+        console.error("Error scanning QR Code: ", err);
+    };
 
     return (
         <>
-            <QrReader onResult={onRes} constraints={{ facingMode: "environment" }} containerStyle={{ width: "40%", height: "40%" }} />
+            <p>Reader</p>
+
+            <QrScanner
+                onScan={handleScan}
+                onError={handleError}
+            />
+
+            {scannedData && (
+                <div>
+                    <h2>Scanned Data:</h2>
+                    <p>{scannedData}</p>
+                </div>
+            )}
         </>
     )
 }

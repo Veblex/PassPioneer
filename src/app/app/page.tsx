@@ -9,16 +9,16 @@ import { Reader } from "../_components/reader";
 
 
 export default async function App() {
-    const hello = await api.post.hello({ text: "from tRPC" });
-    const session = await auth();
+    // const hello = await api.post.hello({ text: "from tRPC" });
+    // const session = await auth();
 
     const secret = "JBSWY3DPEHPK3PXP";
 
-    if (session?.user) {
-        void api.post.getLatest.prefetch();
-        void api.post.getAll.prefetch();
-        void api.otp.getTotp.prefetch({ algorithm: "SHA1", digits: 6, period: 30, secret });
-    }
+    // if (session?.user) {
+    //     void api.post.getLatest.prefetch();
+    //     void api.post.getAll.prefetch();
+    //     void api.otp.getTotp.prefetch({ algorithm: "SHA1", digits: 6, period: 30, secret });
+    // }
 
     return (
         <HydrateClient>
@@ -45,9 +45,9 @@ export default async function App() {
                         <Reader></Reader>
                     </div>
 
-                    <div className="flex flex-col gap-4 items-center py-4 max-w-96">
+                    {/* <div className="flex flex-col gap-4 items-center py-4 max-w-96">
                         <Totp secret={secret} />
-                    </div>
+                    </div> */}
                 </div>
             </article>
         </HydrateClient>
