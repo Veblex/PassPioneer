@@ -5,6 +5,7 @@ import { LatestPost } from "~/app/_components/post";
 import { Gradient } from "~/app/_components/span";
 import { auth } from "~/server/auth";
 import { api, HydrateClient } from "~/trpc/server";
+import { Reader } from "../_components/reader";
 
 
 export default async function App() {
@@ -23,7 +24,7 @@ export default async function App() {
         <HydrateClient>
             <article className="flex flex-col items-center py-24 px-2 mx-auto container">
                 <div className="flex flex-col gap-12">
-                    <div className="flex flex-col">
+                    {/* <div className="flex flex-col">
                         <p className="text-xl text-muted-foreground">
                             {hello ? hello.greeting : "Loading tRPC query..."}
                         </p>
@@ -39,7 +40,11 @@ export default async function App() {
                             </Link>
                         </div>
                     </div>
-                    {session?.user && <LatestPost />}
+                    {session?.user && <LatestPost />} */}
+                    <div className="flex flex-col gap-4 items-center py-4 max-w-96">
+                        <Reader></Reader>
+                    </div>
+
                     <div className="flex flex-col gap-4 items-center py-4 max-w-96">
                         <Totp secret={secret} />
                     </div>
