@@ -18,20 +18,12 @@ export function LatestPost() {
     });
 
     return (
-        <div className="w-full max-w-xs">
-            {latestPost ? (
-                <p className="truncate">Your most recent post: {latestPost.name}</p>
-            ) : (
-                <p>You have no posts yet.</p>
-            )}
-
-            <form
-                onSubmit={(e) => {
-                    e.preventDefault();
-                    createPost.mutate({ name });
-                }}
-                className="flex flex-col gap-2 mt-2"
-            >
+        <div className="flex flex-col gap-6">
+            <form className="flex flex-col gap-2 mt-2" onSubmit={(e) => {
+                e.preventDefault();
+                createPost.mutate({ name });
+            }} >
+                <p className="text-xl">Create new post</p>
                 <input
                     type="text"
                     placeholder="Title"
@@ -43,24 +35,31 @@ export function LatestPost() {
                 />
                 <button
                     type="submit"
-                    className="rounded-xl bg-white/10 px-10 py-3 font-semibold transition hover:bg-white/20"
+                    className="rounded-xl bg-secondary px-6 py-2 font-semibold transition hover:bg-secondary/80"
                     disabled={createPost.isPending}
                 >
                     {createPost.isPending ? "Submitting..." : "Submit"}
                 </button>
             </form>
 
-            <div>
-                <p>Posts</p>
-                <div className="flex flex-col gap-2">
-                    {allPosts ? allPosts.map((post, index) => (
+            <section>
+                <p className="text-lg">All your posts</p>
+                <p className="truncate text-muted-foreground">
+                    {latestPost ? (
+                        <>Your most recent post: <span className="text-foreground">{latestPost.name}</span></>
+                    ) : (
+                        <>You have no posts yet.</>
+                    )}
+                </p>
+
+                <div className="flex flex-col gap-2 mt-2">
+                    {allPosts?.map((post, index) => (
                         <div key={index} className="bg-card p-4 rounded-xl">
-                            <p>Name: {post.name}</p>
-                            <p>CreatedBy: {post.createdById}</p>
+                            <p>{post.name}</p>
                         </div>
-                    )) : (<p>No posts found</p>)}
+                    ))}
                 </div>
-            </div>
+            </section>
         </div>
     );
 }
