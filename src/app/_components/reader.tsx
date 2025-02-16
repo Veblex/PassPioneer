@@ -1,36 +1,32 @@
 'use client'
 
 import { useState } from "react";
-import QrScanner from "./qrScanner";
+import { QrScanner } from "~/app/_components/qrScanner";
 
 export function Reader() {
-    const [scannedData, setScannedData] = useState(null);
+    const [scannedData, setScannedData] = useState<string | null>(null);
 
-    const handleScan = (data: any) => {
-        if (data) {
-            setScannedData(data);
-        }
+    const handleScan = (data: string) => {
+        if (data) setScannedData(data);
     };
 
-    const handleError = (err: any) => {
-        console.error("Error scanning QR Code: ", err);
+    const handleError = (err: Error) => {
+        console.log("Error scanning QR Code: ", err);
     };
 
     return (
-        <>
-            <p>Reader</p>
+        <div className="flex flex-col gap-2">
+            <p className="text-2xl">Reader</p>
 
-            <QrScanner
-                onScan={handleScan}
-                onError={handleError}
-            />
+            <div className="border-[1px] border-muted rounded-xl overflow-hidden">
+                <QrScanner onScan={handleScan} onError={handleError} />
+            </div>
 
             {scannedData && (
-                <div>
-                    <h2>Scanned Data:</h2>
-                    <p>{scannedData}</p>
+                <div className="mt-2">
+                    <p className="text-muted-foreground">Scanned Data: <span className="text-foreground">{scannedData}</span></p>
                 </div>
             )}
-        </>
+        </div>
     )
 }

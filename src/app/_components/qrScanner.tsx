@@ -1,36 +1,37 @@
-import React, { useEffect, useRef } from "react";
-import PropTypes from "prop-types";
+import { type FC, useEffect, useRef } from "react";
 import jsQR from "jsqr";
 
-const QrScanner = ({ onScan, onError, cameraMode = "environment" }) => {
-    const videoRef = useRef(null);
-    const canvasRef = useRef(null);
+export interface QrScannerProps {
+    onScan: (data: string) => void;
+    onError?: (error: Error) => void;
+    cameraMode?: "user" | "environment";
+}
+
+export const QrScanner: FC<QrScannerProps> = ({ onScan, onError, cameraMode = "environment" }) => {
+    const videoRef = useRef<HTMLVideoElement | null>(null);
+    const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
     useEffect(() => {
+        let stream: MediaStream | null = null;
+
         const startScanner = () => {
             navigator.mediaDevices
-                .getUserMedia({
-                    video: {
-                        facingMode: cameraMode, // Use the cameraMode prop here
-                    },
-                })
-                .then((stream) => {
-                    if (videoRef.current) videoRef.current.srcObject = stream;
+                .getUserMedia({ video: { facingMode: cameraMode } })
+                .then((mediaStream) => {
+                    stream = mediaStream;
+                    if (videoRef.current) videoRef.current.srcObject = mediaStream;
                 })
                 .catch((err) => {
-                    if (onError) onError(err);
+                    if (onError) onError(err as Error);
                 });
         };
 
         startScanner();
 
         return () => {
-            if (videoRef.current && videoRef.current.srcObject) {
-                const tracks = videoRef.current.srcObject.getTracks();
-                tracks.forEach((track) => track.stop());
-            }
+            if (stream) stream.getTracks().forEach((track) => track.stop());
         };
-    }, [cameraMode, onError]); // Re-run when cameraMode changes
+    }, [cameraMode, onError]);
 
     useEffect(() => {
         const scanQRCode = () => {
@@ -40,17 +41,17 @@ const QrScanner = ({ onScan, onError, cameraMode = "environment" }) => {
             if (!canvas || !video) return;
 
             const ctx = canvas.getContext("2d");
-            canvas.width = 300; // Default width
-            canvas.height = 300; // Default height
+            if (!ctx) return;
+
+            canvas.width = 640;
+            canvas.height = 360;
 
             if (video.readyState === video.HAVE_ENOUGH_DATA) {
                 ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
                 const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
                 const code = jsQR(imageData.data, imageData.width, imageData.height);
 
-                if (code && onScan) {
-                    onScan(code.data); // Pass the scanned value
-                }
+                if (code && onScan) onScan(code.data);
             }
 
             requestAnimationFrame(scanQRCode);
@@ -66,10 +67,3 @@ const QrScanner = ({ onScan, onError, cameraMode = "environment" }) => {
         </div>
     );
 };
-
-QrScanner.propTypes = {
-    onScan: PropTypes.func.isRequired,
-    onError: PropTypes.func,
-    cameraMode: PropTypes.oneOf(["user", "environment"]), // Add prop validation
-};
-export default QrScanner;
