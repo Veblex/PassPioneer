@@ -20,8 +20,8 @@ export default async function App() {
 
     return (
         <HydrateClient>
-            <article className="flex justify-center pt-24 px-2 mx-auto container">
-                <div className="flex flex-col gap-12">
+            <article className="flex pt-24 pb-12 px-2 mx-auto container">
+                <div className="flex flex-col gap-12 mx-auto">
                     <p className="text-2xl text-muted-foreground">
                         {hello ? hello.greeting : "Loading tRPC query..."}<br />
                         {session && <span className="text-3xl text-foreground">Logged in as <Gradient>{session.user?.name}</Gradient></span>}
