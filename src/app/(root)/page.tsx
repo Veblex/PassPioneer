@@ -12,13 +12,13 @@ export default function Home() {
                             The Ultimate Login Manager
                         </p>
                         <p className="text-xl text-muted-foreground">
-                            Manage all your logins and 2FA's in one place.
+                            Manage all your logins and 2FA{"'"}s in one place.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <div className="mx-auto px-2 container">
+            <div className="container mx-auto px-2">
                 <div className="flex gap-4">
                     <Button>Primary</Button>
                     <Button variant="secondary">Secondary</Button>
