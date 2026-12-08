@@ -59,7 +59,7 @@
     --card-foreground: oklch(0.95 0.01 84.58);
     --popover: oklch(0.205 0 0);
     --popover-foreground: oklch(0.95 0.01 84.58);
-    --primary: oklch(0.76 0.15 75.55);
+    --primary: oklch(79.267% 0.15566 76.677);
     --primary-foreground: oklch(0.205 0 0);
     --secondary: oklch(0.28 0.01 95.32);
     --secondary-foreground: oklch(0.7 0.02 81.31);
@@ -68,9 +68,9 @@
     --accent: oklch(0.72 0.15 275.23);
     --accent-foreground: oklch(0.985 0 0);
     --destructive: oklch(0.52 0.19 25.92);
-    --border: oklch(0.23 0.01 91.61);
-    --input: oklch(0.28 0.01 95.32);
-    --ring: oklch(0.556 0 0);
+    --border: oklch(38.697% 0.01374 89.855);
+    --input: oklch(22.717% 0.00244 67.467);
+    --ring: oklch(0.76 0.15 75.55);
 }
 
 @layer base {
@@ -79,5 +79,11 @@
     }
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+@layer utilities {
+    .gradient {
+        @apply bg-linear-to-br from-primary to-primary/85 bg-clip-text text-transparent;
     }
 }
