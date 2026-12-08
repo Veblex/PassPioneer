@@ -14,7 +14,7 @@ export default function Home() {
                 <Button variant="link">Link</Button>
             </div>
 
-            <div className="flex gap-4 mt-8">
+            <div className="mt-8 flex gap-4">
                 <Button>Default</Button>
                 <Button size="sm">Small</Button>
                 <Button size="lg">Large</Button>

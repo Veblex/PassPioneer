@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-    "inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap rounded-md text-sm font-medium border border-transparent transition-all disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-transparent text-sm font-medium whitespace-nowrap transition-all disabled:pointer-events-none disabled:opacity-50",
     {
         variants: {
             variant: {
@@ -25,19 +25,15 @@ const buttonVariants = cva(
             variant: "default",
             size: "default",
         },
-    },
+    }
 );
 
 function Button({
     className,
     variant,
     size,
-    asChild = false,
     ...props
-}: React.ComponentProps<"button"> &
-    VariantProps<typeof buttonVariants> & {
-        asChild?: boolean;
-    }) {
+}: React.ComponentProps<"button"> & VariantProps<typeof buttonVariants>) {
     return (
         <button
             className={cn(buttonVariants({ variant, size, className }))}
