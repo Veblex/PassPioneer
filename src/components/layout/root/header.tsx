@@ -1,54 +1,74 @@
-import { Button } from "@/components/ui/button";
-import { Lock } from "lucide-react";
 import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "cn";
+import { ArrowUpRight, GitFork, Lock, LucideIcon } from "lucide-react";
 
 type Page = {
     href: string;
     title: string;
+    icon?: LucideIcon;
+    target?: "_blank" | "_self" | "_parent" | "_top" | "_unfencedTop";
     children?: Page[];
 };
 
 const pages: Page[] = [
     {
-        href: "/app",
-        title: "App",
+        href: "/features",
+        title: "Features",
     },
     {
-        href: "/help",
-        title: "Help",
+        href: "/pricing",
+        title: "Pricing",
+    },
+    {
+        href: "/open-source",
+        title: "Open source",
+    },
+    {
+        href: "https://github.com/Veblex/PassPioneer",
+        title: "GitHub",
+        target: "_blank",
+        icon: GitFork,
     },
 ];
 
 export default function Header() {
     return (
-        <header className="sticky top-0 border-b bg-background/60 py-1 backdrop-blur-sm">
-            <div className="container mx-auto">
-                <div className="flex justify-between gap-6 pr-3">
+        <header className="sticky top-2">
+            <div className="container mx-auto rounded-2xl border px-3 py-2">
+                <div className="flex justify-between gap-6">
                     <Link
-                        className="flex h-11 items-center gap-1.5 px-3 pl-4 text-xl transition-opacity hover:opacity-85"
+                        className="flex h-11 items-center gap-1.5 px-2 text-xl transition-opacity hover:opacity-85"
                         href={"/"}
                     >
                         <Lock
                             className="size-5 text-primary"
                             strokeWidth={2.5}
                         />
-                        <span className="">PassPioneer</span>
+                        <span>PassPioneer</span>
                     </Link>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-3">
                         <div className="flex">
                             {pages.map((page, index) => (
                                 <Link
                                     key={index}
                                     href={page.href}
-                                    className="flex h-11 items-center gap-1.5 px-3 underline-offset-2 hover:underline"
+                                    referrerPolicy="same-origin"
+                                    target={page.target}
+                                    className="flex h-11 items-center gap-1.5 px-4 text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
                                 >
+                                    {page.icon && (
+                                        <page.icon className="size-4" />
+                                    )}
                                     {page.title}
                                 </Link>
                             ))}
                         </div>
-
-                        <Button>Login</Button>
+                        <Link href={"/app"} className={cn(buttonVariants())}>
+                            Open web app
+                            <ArrowUpRight className="size-4" />
+                        </Link>
                     </div>
                 </div>
             </div>
