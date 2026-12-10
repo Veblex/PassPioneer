@@ -1,6 +1,11 @@
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { Plan } from "./flags";
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
+export { cn } from "cn";
+
+function getMonthlyPriceForYear(plan: Plan): number {
+    if (typeof plan.price === "number") {
+        return plan.price;
+    }
+
+    return Number((plan.price.yearly / 12).toFixed(2));
 }
